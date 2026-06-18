@@ -22,22 +22,3 @@ mvn spring-boot:run
 ```
 Open: http://localhost:8080
 
-## Demo login
-Admin:
-- email: admin@seoulmate.com
-- password: admin123
-
-Users:
-- minji@example.com / 1234
-- arjun@example.com / 1234
-- jiho@example.com / 1234
-
-## Database
-H2 file database is stored in ./data/seoulmate-db
-H2 Console: http://localhost:8080/h2-console
-JDBC URL: jdbc:h2:file:./data/seoulmate-db
-Username: sa
-Password: blank
-
-## Profile Pictures
-Users can upload images in Register/Edit Profile. Uploaded files are saved to `/uploads` and served from `/uploads/...`.
