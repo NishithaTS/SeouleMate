@@ -1,0 +1,11 @@
+com\seoulmate\app\repository\InterestRepository.class
+com\seoulmate\app\SeoulMateApplication.class
+com\seoulmate\app\config\WebConfig.class
+com\seoulmate\app\service\MatchService.class
+com\seoulmate\app\model\AppUser.class
+com\seoulmate\app\model\UserRole.class
+com\seoulmate\app\repository\UserRepository.class
+com\seoulmate\app\model\Interest.class
+com\seoulmate\app\controller\AppController.class
+com\seoulmate\app\config\DataSeeder.class
+com\seoulmate\app\service\AuthService.class

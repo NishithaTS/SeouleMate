@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interests</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments :: nav(${user})}"></div>
+<main class="container py-5">
+  <div class="card shadow-sm border-0 p-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4">
+      <div>
+        <h1 class="h4 fw-bold">Interest Requests</h1>
+        <p class="text-muted mb-0">Review the users who have expressed interest in your profile.</p>
+      </div>
+    </div>
+    <div th:if="${incoming == null or #lists.isEmpty(incoming)}" class="alert alert-info">You have no incoming interests yet.</div>
+    <div class="list-group">
+      <div class="list-group-item list-group-item-action rounded-4 mb-3" th:each="i : ${incoming}">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+          <div>
+            <div class="fw-semibold" th:text="${users.get(i.senderId).name} + ' sent you an interest'">Name sent you an interest</div>
+            <div class="text-muted" th:text="'Status: ' + ${i.status}">Status</div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <form th:action="@{/interests/{id}/ACCEPTED(id=${i.id})}" method="post"><button class="btn btn-success btn-sm">Accept</button></form>
+            <form th:action="@{/interests/{id}/REJECTED(id=${i.id})}" method="post"><button class="btn btn-outline-secondary btn-sm">Reject</button></form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

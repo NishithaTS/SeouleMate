@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav(user)" class="navbar navbar-expand-lg navbar-white shadow-sm py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="/">SeoulMate</a>
+    <div class="collapse navbar-collapse justify-content-end">
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link" th:href="@{/dashboard}" th:if="${user != null}">Matches</a>
+        <a class="nav-link" th:href="@{/interests}" th:if="${user != null}">Interests</a>
+        <a class="nav-link" th:href="@{/edit}" th:if="${user != null}">Edit Profile</a>
+        <a class="nav-link" th:href="@{/verify}" th:if="${user != null}">Verify</a>
+        <a class="nav-link" th:href="@{/admin}" th:if="${user != null and user.role.name() == 'ADMIN'}">Admin</a>
+        <a class="nav-link" th:href="@{/login}" th:if="${user == null}">Login</a>
+        <a class="btn btn-primary btn-sm ms-3" th:href="@{/register}" th:if="${user == null}">Join</a>
+        <a class="btn btn-outline-secondary btn-sm ms-3" th:href="@{/logout}" th:if="${user != null}">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+</body></html>
